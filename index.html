@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>碼頭系統</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <div class="brand-icon">⚓</div>
+          <div>
+            <div class="system-label">PORT OPERATIONS MANAGEMENT</div>
+            <h1>碼頭系統</h1>
+            <p>泊位、船舶排程、滯期貨物與作業風險監控</p>
+          </div>
+        </div>
+
+        <div class="header-status">
+          <div class="system-status">
+            <span class="status-dot"></span>
+            SYSTEM ONLINE
+          </div>
+          <div id="currentTime">2026-08-08 16:00:00</div>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="summary-grid">
+          <div class="summary-card">
+            <div class="summary-title">泊位總數</div>
+            <div class="summary-value" id="totalBerths">0</div>
+            <div class="summary-label">TOTAL BERTHS</div>
+          </div>
+
+          <div class="summary-card high-card">
+            <div class="summary-title">高風險泊位</div>
+            <div class="summary-value" id="highRisk">0</div>
+            <div class="summary-label">HIGH RISK</div>
+          </div>
+
+          <div class="summary-card warning-card">
+            <div class="summary-title">滯期貨物 ≥ 60%</div>
+            <div class="summary-value" id="demurrageRisk">0</div>
+            <div class="summary-label">DEMURRAGE ALERT</div>
+          </div>
+
+          <div class="summary-card restricted-card">
+            <div class="summary-title">受限泊位</div>
+            <div class="summary-value" id="restrictedBerths">0</div>
+            <div class="summary-label">RESTRICTED</div>
+          </div>
+        </section>
+
+        <section class="toolbar">
+          <div class="search-wrapper">
+            <span class="search-icon"> ⌕ </span>
+            <input id="searchInput" type="text" placeholder="搜尋泊位、船型、作業備註..." />
+          </div>
+
+          <select id="riskFilter">
+            <option value="all">全部風險</option>
+            <option value="High">High 高</option>
+            <option value="Medium">Medium 中</option>
+            <option value="Low">Low 低</option>
+            <option value="Restricted">Restricted 受限</option>
+          </select>
+
+          <select id="typeFilter">
+            <option value="all">全部類型</option>
+          </select>
+
+          <button id="resetButton">重設</button>
+        </section>
+
+        <!-- ================= Section Header ================= -->
+        <section class="section-header">
+          <div>
+            <h2>泊位作業狀態(已記錄泊位)</h2>
+            <p id="resultCount">0 個泊位</p>
+          </div>
+
+          <div class="legend">
+            <span>
+              <i class="legend-dot high"></i>
+              高風險
+            </span>
+            <span>
+              <i class="legend-dot medium"></i>
+              中風險
+            </span>
+            <span>
+              <i class="legend-dot low"></i>
+              低風險
+            </span>
+            <span>
+              <i class="legend-dot restricted"></i>
+              受限
+            </span>
+          </div>
+        </section>
+
+        <!-- ================= Cards ================= -->
+        <section id="berthGrid" class="berth-grid"></section>
+      </main>
+    </div>
+
+    <!-- ================= Detail Modal ================= -->
+
+    <div id="detailModal" class="modal hidden">
+      <div class="modal-overlay" id="modalOverlay"></div>
+
+      <div class="modal-content">
+        <button class="modal-close" id="modalClose">×</button>
+
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <!-- =================  ================= -->
+
+    <script src="app.js"></script>
+  </body>
+</html>
